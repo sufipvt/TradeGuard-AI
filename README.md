@@ -1,8 +1,32 @@
 # TradeGuard AI
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
 Trading analytics and risk intelligence dashboard. Upload a CSV of trade records and see performance analytics and explainable, rule-based risk indicators.
 
 It is a demonstration MVP that runs on **synthetic** MT5-style data. It is not a trading bot, financial advice, real-time surveillance, or a certified fraud detection or compliance tool.
+
+![TradeGuard AI dashboard on synthetic data](docs/images/dashboard.png)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[CSV upload] --> B{Pydantic row<br/>validation}
+    B -- invalid --> R[Rejection report<br/>with reasons]
+    B -- valid --> C{Duplicate<br/>trade ID?}
+    C -- yes --> R
+    C -- no --> D[(SQLite)]
+    D --> E[P/L analytics]
+    D --> F[Four risk rules]
+    F -. optional .-> G[LLM rewords<br/>the alert]
+    E --> H[Dashboard]
+    F --> H
+```
+
+The rules decide what is risky. The LLM only rewrites an alert in plain English and never makes a risk decision.
+
+![Risk alerts, each with a plain reason](docs/images/risk-alerts.png)
 
 ## Features
 
