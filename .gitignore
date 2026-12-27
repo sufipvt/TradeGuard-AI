@@ -15,3 +15,10 @@ __pycache__/
 # IDE
 .vscode/
 .idea/
+
+# Frontend
+node_modules/
+dist/
+
+# Local-only certificates for antivirus or proxy HTTPS scanning
+certs/*.crt

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tradeguard-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && npm --prefix frontend ci && npm --prefix frontend run build
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: SEED_DEMO_DATA
+        value: "1"
+      - key: GROQ_API_KEY
+        sync: false

@@ -1,0 +1,9 @@
+# Keep secrets, local data and installed packages out of the image
+**/.env
+**/node_modules
+**/__pycache__
+**/*.db
+.git
+venv
+.venv
+frontend/dist

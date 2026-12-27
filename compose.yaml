@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000" # this computer only: the app has no login
+    env_file:
+      - path: .env # GROQ_API_KEY
+        required: false
+    environment:
+      SEED_DEMO_DATA: "1"
+    volumes:
+      - tradeguard-data:/data
+
+volumes:
+  tradeguard-data:

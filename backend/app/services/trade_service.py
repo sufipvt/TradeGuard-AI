@@ -37,6 +37,11 @@ def process_trade_csv(file, db: Session):
     for index, row in df.iterrows():
 
         try:
+            # Empty cells would otherwise become the text "nan"
+            missing = [column for column in required_columns if pd.isna(row[column])]
+            if missing:
+                raise ValueError(f"Missing value for: {', '.join(missing)}")
+
             trade_data = TradeRecord(
                 trade_id=str(row["trade_id"]),
                 client_id=str(row["client_id"]),
@@ -52,7 +57,16 @@ def process_trade_csv(file, db: Session):
 
             valid_trades.append(trade_data)
 
-        except (ValidationError, ValueError, TypeError) as e:
+        except ValidationError as e:
+
+            rejected_trades.append({
+                "row": index + 2,
+                "reason": "; ".join(
+                    f"{error['loc'][0]}: {error['msg']}" for error in e.errors()
+                )
+            })
+
+        except (ValueError, TypeError) as e:
 
             rejected_trades.append({
                 "row": index + 2,
