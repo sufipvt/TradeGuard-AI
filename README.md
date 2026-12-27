@@ -6,6 +6,8 @@ Trading analytics and risk intelligence dashboard. Upload a CSV of trade records
 
 It is a demonstration MVP that runs on **synthetic** MT5-style data. It is not a trading bot, financial advice, real-time surveillance, or a certified fraud detection or compliance tool.
 
+**[Live demo](https://tradeguard-ai-qv7o.onrender.com)** (free hosting, so it may take about a minute to wake up; use synthetic data only)
+
 ![TradeGuard AI dashboard on synthetic data](docs/images/dashboard.png)
 
 ## How it works
